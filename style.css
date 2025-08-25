@@ -1,0 +1,358 @@
+/* --- Base & Theme --- */
+:root{
+  --pink:#ff6fa1;
+  --pink2:#ff7eb3;
+  --magenta:#d72a77;
+  --purple:#7a3cff;
+  --deep:#0d1b2a;
+  --softText:#5a2a4a;
+  --card:#ffffff;
+}
+
+*{box-sizing:border-box}
+/* html,body{height:100%} */
+
+
+html, body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;   /* side scroll hatane ke liye */
+}
+
+
+
+body{
+  margin:0;
+  font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+  color:var(--softText);
+  overflow:hidden;
+}
+
+.page{
+  position:relative;
+  display:none;
+  height:100%;
+  width:100%;
+  padding:32px 20px;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+}
+.page.active{display:flex; animation:fadeIn .8s ease both}
+
+.love-bg{
+  background:radial-gradient(1200px 600px at 50% 10%, #ffe3ef, #fbd0e7, #f7a7c6);
+}
+.soft-bg{
+  background:linear-gradient(120deg, #ffe7f1 0%, #f8ecff 100%);
+}
+.party-bg{
+  background:#ff7ba9;
+  background-image: radial-gradient(#ffd6e7 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.dark-bg{ background:#0d1b2a; color:#f1f5ff; }
+.night-to-dawn{ background:linear-gradient(135deg,#2b1055,#7597de); color:#fff; }
+
+.gradient-text{
+  background:linear-gradient(90deg,#ff5ea0,#ff9e58,#7a3cff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.big{font-size:48px}
+.script{
+  font-family:'Dancing Script',cursive;
+  font-size:40px;
+}
+
+/* .card{
+  background:var(--card);
+  padding:32px 26px;
+  border-radius:22px;
+  box-shadow:0 25px 60px rgba(0,0,0,.12);
+  max-width:820px;
+} */
+
+
+
+
+.card {
+  background: var(--card);
+  padding: 24px 18px;
+  border-radius: 22px;
+  box-shadow: 0 25px 60px rgba(0,0,0,.12);
+  max-width: 95vw;      /* ab screen ke hisaab se fit hoga */
+  word-wrap: break-word; /* bade words line tod ke niche chale jayenge */
+}
+
+
+/* .card.intro h1{font-family:'Dancing Script',cursive; color:#e75480; font-size:56px; margin:0 0 12px} */
+
+
+.card.intro h1 {
+  font-family: 'Dancing Script', cursive;
+  color: #e75480;
+  font-size: clamp(28px, 8vw, 56px); /* auto adjust hoga */
+  margin: 0 0 12px;
+  line-height: 1.2;
+}
+.card p {
+  font-size: clamp(14px, 4vw, 18px);
+}
+
+
+.card .quote{opacity:.9}
+
+/* Buttons */
+.btn{
+  background:linear-gradient(90deg,#ff758c,#ff7eb3);
+  color:#fff;
+  border:0;
+  padding:14px 26px;
+  border-radius:14px;
+  cursor:pointer;
+  font-weight:600;
+  box-shadow:0 12px 30px rgba(255,120,170,.5);
+  transform:translateY(0);
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.btn:hover{ transform:translateY(-2px); box-shadow:0 16px 36px rgba(255,120,170,.6); }
+.pill{ border-radius:999px; }
+.glow{ box-shadow:0 0 0 rgba(255,255,255,.0); animation:pulse 1.8s infinite ease-in-out; }
+
+/* Animations helpers */
+.hidden{display:none}
+.fade-up{opacity:0; transform:translateY(14px); animation:fadeUp .9s forwards ease}
+.fade-down{opacity:0; transform:translateY(-12px); animation:fadeDown .9s forwards ease}
+.pop-in{opacity:0; transform:scale(.9); animation:popIn .6s .2s forwards}
+.float-in{opacity:0; transform:translateY(20px) scale(.98); animation:floatIn .9s forwards}
+.glow-in{animation:glowIn 1s both}
+.blur-in{animation:blurIn .9s both}
+.slide-down{opacity:0; transform:translateY(-40px); animation:slideDown .9s forwards}
+.bounce-in{opacity:0; transform:scale(.92); animation:bounceIn .8s forwards}
+.type{ overflow:hidden; white-space:nowrap; border-right:3px solid rgba(0,0,0,.2); animation:typing 2.2s steps(24,end) forwards, caret 1s step-end infinite; }
+
+.delay-1{animation-delay:.4s}
+.delay-2{animation-delay:1.3s}
+.delay-3{animation-delay:2.2s}
+.delay-4{animation-delay:3.1s}
+
+/* Memory box */
+.memory-box{
+  width:260px; height:260px;
+  background:#fff; border-radius:26px;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 20px 50px rgba(0,0,0,.12);
+  cursor:pointer; position:relative;
+}
+.memory-box .hearts::before,
+.memory-box .hearts::after{
+  content:'❤'; position:absolute; font-size:28px; color:#ff6fa1;
+  animation:floatHeart 2.8s infinite ease-in;
+}
+.memory-box .hearts::after{ left:auto; right:30px; animation-delay:1.2s; }
+
+/* Carousel */
+.carousel{ display:flex; overflow-x:auto; gap:20px; padding:16px; scroll-snap-type:x mandatory; }
+
+
+
+
+
+.memory{ flex:0 0 auto; width:200px; background:#fff; border-radius:18px; padding:10px; scroll-snap-align:center;
+  box-shadow:0 15px 35px rgba(0,0,0,.12); }
+
+
+
+
+
+
+
+
+.memory img{ width:100%; border-radius:12px; display:block; }
+
+
+
+
+
+
+.caption{ margin:4px 0 16px; font-weight:600; }
+
+/* Cake */
+.cake{ margin:20px 0 10px; position:relative; }
+.tier{ width:280px; height:44px; border-radius:14px; margin:10px auto;
+  background:linear-gradient(90deg,#ffa4c6,#ff6fa1); }
+.t2{ width:220px; background:linear-gradient(90deg,#ffb0d0,#ff7eae); }
+.t3{ width:160px; background:linear-gradient(90deg,#ffd0e6,#ff9cc5); }
+.cream{ position:absolute; top:-16px; left:50%; transform:translateX(-50%); width:80px; height:26px;
+  background:#fff; border-radius:999px; box-shadow:0 10px 20px rgba(0,0,0,.08); }
+
+/* Banner + Letter */
+.banner{
+  background:linear-gradient(90deg,#ff7eb3,#7a3cff);
+  color:#fff; padding:12px 22px; border-radius:999px;
+  font-weight:700; box-shadow:0 8px 26px rgba(122,60,255,.4);
+  margin-bottom:18px;
+}
+.letter-wrap{ max-width:820px; width:92%; }
+.letter{
+  background:#fff; color:#333; padding:24px; border-radius:18px; text-align:left;
+  height:55vh; overflow:auto; box-shadow:0 20px 55px rgba(0,0,0,.18);
+}
+.letter .sign{ font-family:'Dancing Script',cursive; font-size:26px; color:#c026d3; text-align:center; }
+
+/* Party Layer (balloons + confetti) */
+.party-layer{ position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.balloon{
+  position:absolute; bottom:-120px; width:70px; height:90px;
+  background:radial-gradient(circle at 40% 35%, rgba(255,255,255,.8), transparent 40%), var(--bcolor,#ff6fa1);
+  border-radius:50% 50% 45% 45%; filter:saturate(1.1);
+  animation:floatUp linear forwards;  /* duration set inline */
+  box-shadow:inset -8px -12px 20px rgba(0,0,0,.15);
+}
+.balloon::after{
+  content:''; position:absolute; bottom:-22px; left:50%; transform:translateX(-50%);
+  width:2px; height:26px; background:rgba(0,0,0,.15);
+}
+.confetti{
+  position:absolute; width:10px; height:10px; background:#fff;
+  opacity:.9; transform:rotate(0deg);
+  animation:confettiFall linear forwards; /* duration set inline */
+}
+
+/* Keyframes */
+@keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+@keyframes fadeUp{ to{opacity:1; transform:translateY(0)} }
+@keyframes fadeDown{ to{opacity:1; transform:translateY(0)} }
+@keyframes popIn{ to{opacity:1; transform:scale(1)} }
+@keyframes floatIn{ to{opacity:1; transform:translateY(0) scale(1)} }
+@keyframes glowIn{ from{filter:brightness(.7)} to{filter:brightness(1)} }
+@keyframes blurIn{ from{filter:blur(6px); opacity:.6} to{filter:blur(0); opacity:1} }
+@keyframes slideDown{ to{opacity:1; transform:translateY(0)} }
+@keyframes bounceIn{ 
+  0%{opacity:0; transform:scale(.9)} 
+  60%{opacity:1; transform:scale(1.04)} 
+  100%{opacity:1; transform:scale(1)} 
+}
+@keyframes typing{ from{width:0} to{width:100%} }
+@keyframes caret{ 50%{border-color:transparent} }
+@keyframes floatHeart{ 0%{transform:translateY(0) scale(1)} 100%{transform:translateY(-40px) scale(1.2); opacity:.4} }
+@keyframes pulse{ 0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.0)} 50%{ box-shadow:0 0 25px 6px rgba(255,255,255,.22)} }
+@keyframes floatUp{ to{ transform:translateY(-120vh)} }
+@keyframes confettiFall{ to{ transform:translateY(110vh) rotate(540deg); opacity:.8} }
+
+/* Responsive */
+@media (max-width:560px){
+  .card.intro h1{font-size:44px}
+  .big{font-size:36px}
+  .tier{width:240px} .t2{width:190px} .t3{width:140px}
+}
+html, body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+.page {
+  position: relative;
+  display: none;
+  height: 100vh;   /* full screen */
+  width: 100vw;
+  padding: 32px 20px;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+.page.active { display: flex; }
+
+/* Carousel wrapper */
+.carousel-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 95vw;
+  overflow: hidden;
+}
+.carousel {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+}
+
+
+
+
+
+.arrow-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--pink);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.memory.blur-in img { filter: blur(6px); }
+
+/* Last page box sticky */
+.letter.stay {
+  position: sticky;
+  bottom: 20px;
+}
+
+/* --- Fix for last wish box --- */
+.letter.stay {
+  opacity: 1 !important;
+  visibility: visible !important;
+  animation: none !important;   /* ensure it never disappears */
+}
+
+
+/* Mobile Responsive Fix */
+@media (max-width: 768px) {
+  .card {
+    max-width: 92%;     /* puri screen ke andar fit ho */
+    padding: 20px 16px;
+  }
+
+  .card.intro h1 {
+    font-size: 32px;    /* bada text adjust ho jaye */
+    line-height: 1.3;
+  }
+
+  .card p {
+    font-size: 14px;
+  }
+
+  .big {
+    font-size: 28px;
+  }
+}
+
+/* Extra small phones (<= 420px) */
+@media (max-width: 420px) {
+  .card {
+    max-width: 96%;
+    padding: 16px 12px;
+  }
+
+  .card.intro h1 {
+    font-size: 26px;
+  }
+
+  .card p {
+    font-size: 13px;
+  }
+}
